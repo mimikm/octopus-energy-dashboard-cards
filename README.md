@@ -1,2 +1,150 @@
-# octopus-energy-dashboard-cards
-Octopus Account and Octoplus Rewards Cards for Home Assistant
+# Octopus Energy Dashboard Cards
+
+Two independent Home Assistant dashboard cards in a single installation, using a pink and dark-navy design. No Button Card or additional frontend plugins are required.
+
+- **Octopus Account** — current credit/debit balance, manual monthly direct debit, annual payment total and balance history.
+- **Octoplus Rewards** — points, Happy Hour tokens, joined Saving Sessions/Power Down events, recorded points and upcoming or active events.
+
+Download the [standalone preview](preview.html) and open it in your browser for an illustrative demonstration of both cards and their configuration editors. All example values are fictional.
+
+These are unofficial community cards. They are not developed by or affiliated with Octopus Energy or the Home Assistant Octopus Energy integration.
+
+## Requirements
+
+- Home Assistant and a working [Octopus Energy integration](https://github.com/BottlecapDave/HomeAssistant-OctopusEnergy).
+- For Octopus Account, an enabled account balance entity.
+- For Octoplus Rewards, an enrolled Octoplus account with the relevant supported sensors and event entities enabled.
+
+The cards are read-only. They do not connect to Octopus directly, modify a direct debit, redeem points, book sessions, or control any energy devices.
+
+## Install via Home Assistant Marketplace (HACS custom repository)
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=peterbuch4&repository=octopus-energy-dashboard-cards&category=plugin)
+
+1. Open Marketplace (HACS) in Home Assistant and choose **Custom repositories**.
+2. Add `https://github.com/peterbuch4/octopus-energy-dashboard-cards` as a **Dashboard** repository.
+3. Download the repository and refresh your browser/dashboard.
+4. Edit a dashboard and choose **Add card**.
+5. Add **Octopus Account** and/or **Octoplus Rewards**. Install the repository only once; both cards are provided by the same JavaScript resource.
+
+This is a custom repository, not currently listed in the default catalogue. Live Marketplace installation testing is pending.
+
+## Manual installation
+
+Download [octopus-energy-dashboard-cards.js](octopus-energy-dashboard-cards.js), copy it into `/config/www/`, and register `/local/octopus-energy-dashboard-cards.js` as a JavaScript module under Settings → Dashboards → Resources. Refresh your browser. Avoid registering both the manually installed and Marketplace-installed resource.
+
+## Octopus Account
+
+### Find your account balance
+
+The integration's account balance sensor is disabled by default. Go to **Settings → Devices & services → Octopus Energy → Entities**. Find the Account Balance sensor (including disabled entities), enable it and allow the integration to retrieve data.
+
+Select the sensor with a name similar to `sensor.octopus_energy_a_example_account_balance`. The account identifier varies between households. Positive balances represent credit and negative balances represent debit. The card displays the absolute amount with an explicit credit/debit label.
+
+### Direct debit
+
+Enter your actual monthly payment in the field **Add direct debit amount here (£ per month)**. The card multiplies it by 12 to show the annual amount at the same payment level. This input is only a display setting and does not change your actual payment with Octopus.
+
+### Balance history
+
+There are two optional ways to populate the chart:
+
+1. Enter previous statement dates and signed GBP balances using the editor, one per line:
+   
+   ```
+   2026-01-15, -50.00
+   2026-02-15, 25.00
+   2026-03-15, 90.00
+   ```
+
+   Positive amounts are credit; negative amounts are debit. The example values are fictional. Your private statement history is stored in your own dashboard configuration, not in this repository.
+
+2. Select the integration's optional account balance events entity (similar to `event.octopus_energy_a_example_account_balance_events`) if available. Its recent transaction list contains posted dates and reported `balance_after` values. The card uses the latest transaction balance for each date, and does not calculate or infer it from transaction amounts. This source currently provides a limited number of recent transactions rather than a complete statement archive. Enable the entity in the integration if necessary.
+
+The chart combines these sources, gives manually entered statement data priority on matching dates, and adds the latest reported account balance on the current date. The graph is a visual connection of recorded snapshots, not a continuous measurement. It does not invent historic balances or extrapolate future savings. Data may lag behind transactions because the integration refreshes the balance periodically.
+
+### Example YAML
+
+```yaml
+type: custom:octopus-account-card
+title: Octopus Account
+balance_entity: sensor.octopus_energy_a_example_account_balance
+transactions_entity: event.octopus_energy_a_example_account_balance_events
+monthly_direct_debit: 100
+statement_history: |
+  2026-01-15, -50.00
+  2026-02-15, 25.00
+  2026-03-15, 90.00
+```
+
+Replace the example entity IDs, debit amount and statement dates/values. Leave unused optional fields blank. A current balance alone works without a transaction entity or statement archive.
+
+## Octoplus Rewards
+
+| Visual editor field | Example entity suffix |
+| --- | --- |
+| Octopoints Balance | `_octoplus_points` |
+| Happy Hour Tokens | `_octoplus_weekend_happy_hour_tokens` |
+| Legacy Happy Hours estimate (optional) | `_octoplus_weekend_happy_hours` |
+| Power Down / Saving Session events | `_octoplus_power_down_events` or legacy `_octoplus_saving_session_events` |
+| Power Up / Happy Hour events | `_octoplus_power_up_events` |
+
+Choose entities from your own account. The card uses the joined events (not invitations) to count sessions by the month of their start and sum reported awarded points. Figures reflect events retained by the integration, not a separate permanent rewards ledger. Pending or unreconciled rewards can cause totals to change.
+
+The card chooses an ongoing event before the next future event. It distinguishes booked Weekend Happy Hours from regional Power Ups using the event code: null for a booked Happy Hour, a nonempty code for a regional event. Invalid timestamps or ambiguous event codes are not guessed. Free electricity availability is subject to your actual event terms.
+
+Select the newer Power Down events entity when available. The Saving Session event entity is supported for older installations. The token sensor is preferred; the old Happy Hours sensor can provide an optional two-token-per-session estimate or a token-balance attribute. Actual booking token costs can vary, so the card does not present a fixed number of available bookings.
+
+Saving Session reward rates are displayed using the reported points per kWh and Octopus's current standard conversion of 800 points to £1 (points divided by eight gives pence). Missing reward rates are not displayed as zero.
+
+### Example YAML
+
+```yaml
+type: custom:octoplus-rewards-card
+title: Octoplus Rewards
+points_entity: sensor.octopus_energy_a_example_octoplus_points
+tokens_entity: sensor.octopus_energy_a_example_octoplus_weekend_happy_hour_tokens
+saving_events_entity: event.octopus_energy_a_example_octoplus_power_down_events
+power_events_entity: event.octopus_energy_a_example_octoplus_power_up_events
+legacy_hours_entity: ""
+```
+
+If you have an older integration, select the existing legacy Saving Session events entity. Disable or leave unused fields blank.
+
+## Visual configuration editor
+
+Search using any portion of an entity ID or friendly name, then select the actual entity from the dropdown. If exactly one Octopus account is discovered, the card preselects its corresponding known entities. If multiple accounts are detected, select your desired entities manually to avoid mixing accounts.
+
+## Troubleshooting
+
+- Card not found: check the resource path, clear the browser cache and confirm only one resource is registered.
+- Account balance missing: enable the account balance sensor in the integration; check its actual state in Developer Tools → States.
+- Account history graph empty: configure a statement archive or choose an enabled balance events entity with transaction history.
+- No Data vs No Session: No Data means the selected event entity or its expected attributes are unavailable. No Session means the integration supplied data, but there is no qualifying active or upcoming booked event.
+- Unexpected points or tokens: ensure you selected the correct account's entities. Pending awards may not be reflected yet.
+- Do not post account identifiers, complete diagnostics, transactions or historical financial data in public issues.
+
+## Upstream documentation
+
+- [Account entities](https://bottlecapdave.github.io/HomeAssistant-OctopusEnergy/entities/account/)
+- [Octoplus entities](https://bottlecapdave.github.io/HomeAssistant-OctopusEnergy/entities/octoplus/)
+- [Octopus Energy Octoplus and points conversion](https://octopus.energy/octoplus/)
+
+## Testing and status
+
+Version 1.0.0 release candidate. Local calculation, data-format, migration and rendering tests pass. The standalone preview uses simulated Home Assistant data. Live Home Assistant, Marketplace and mobile testing remain pending; no release has yet been published.
+
+Run the dependency-free tests:
+
+```sh
+node tests/calculations.test.cjs
+node tests/render.test.cjs
+```
+
+## ☕ Support this project
+
+If you find these cards useful and would like to support future development, you are welcome to buy me a coffee. Contributions are completely optional and the cards will always remain free.
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/peterbuch4)
+
+MIT licence. See [LICENSE](LICENSE).
