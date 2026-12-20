@@ -39,7 +39,7 @@ The cards are read-only. They do not connect to Octopus directly, modify a direc
 4. Edit a dashboard and choose **Add card**.
 5. Add **Octopus Account** and/or **Octoplus Rewards**. Install the repository only once; both cards are provided by the same JavaScript resource.
 
-This is a custom repository, not currently listed in the default catalogue. Live Marketplace installation testing is pending.
+This is a custom repository, not currently listed in the default catalogue. The author has installed it in Home Assistant and confirmed that both cards display live account/rewards data. Full configuration and mobile testing are still pending.
 
 ## Manual installation
 
@@ -74,6 +74,10 @@ There are two optional ways to populate the chart:
 2. Select the integration's optional account balance events entity (similar to `event.octopus_energy_a_example_account_balance_events`) if available. Its recent transaction list contains posted dates and reported `balance_after` values. The card uses the latest transaction balance for each date, and does not calculate or infer it from transaction amounts. This source currently provides a limited number of recent transactions rather than a complete statement archive. Enable the entity in the integration if necessary.
 
 The chart combines these sources, gives manually entered statement data priority on matching dates, and adds the latest reported account balance on the current date. The graph is a visual connection of recorded snapshots, not a continuous measurement. It does not invent historic balances or extrapolate future savings. Data may lag behind transactions because the integration refreshes the balance periodically.
+
+### Recorder and automatic history
+
+No Recorder configuration changes are required for the current version of either card. The account chart currently reads statement snapshots and the optional balance events entity described above, plus the latest balance. It does not query Home Assistant Recorder history. Adding the balance sensor to an existing Recorder include list is optional if you also want to retain its state changes in Home Assistant's own history; it will not automatically populate historical points in this card. Automatic Recorder history retrieval is not yet implemented.
 
 ### Example YAML
 
@@ -144,7 +148,7 @@ Search using any portion of an entity ID or friendly name, then select the actua
 
 ## Testing and status
 
-Version 1.0.0 release candidate. Local calculation, data-format, migration and rendering tests pass. The standalone preview uses simulated Home Assistant data. Live Home Assistant, Marketplace and mobile testing remain pending; no release has yet been published.
+Version 1.0.0 release candidate. Local calculation, data-format, migration and rendering tests pass. The standalone preview uses simulated Home Assistant data. Initial live Home Assistant installation and desktop display checks have passed. Full entity configuration, balance history and mobile checks remain pending; no release has yet been published.
 
 Run the dependency-free tests:
 
