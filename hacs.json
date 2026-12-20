@@ -1,5 +1,6 @@
 {
   "name": "Octopus Energy Dashboard Cards",
   "filename": "octopus-energy-dashboard-cards.js",
-  "render_readme": true
+  "render_readme": true,
+  "country": "GB"
 }

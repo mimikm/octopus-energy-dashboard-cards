@@ -170,7 +170,7 @@ Search using any portion of an entity ID or friendly name, then select the actua
 
 ## Testing and status
 
-Version 1.0.0 release candidate. Local calculation, data-format, migration and rendering tests pass. The standalone preview uses simulated Home Assistant data. Initial live Home Assistant installation and desktop display checks have passed. The author verified live account and rewards display, direct debit calculation, and manual statement history on desktop. Mobile and optional recent transaction history checks remain pending.
+Version 1.0.1 — UK HACS catalogue metadata update. Local calculation, data-format, migration and rendering tests pass. The standalone preview uses simulated Home Assistant data. Initial live Home Assistant installation and desktop display checks have passed. The author verified live account and rewards display, direct debit calculation, and manual statement history on desktop. Mobile and optional recent transaction history checks remain pending.
 
 Run the dependency-free tests:
 

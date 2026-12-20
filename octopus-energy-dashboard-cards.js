@@ -1,4 +1,4 @@
-// Octopus Energy Dashboard Cards v1.0.0 — independently developed, read-only HA cards.
+// Octopus Energy Dashboard Cards v1.0.1 — independently developed, read-only HA cards.
 (() => {
 "use strict";
 const ACCOUNT="octopus-account-card", REWARDS="octoplus-rewards-card";
