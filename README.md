@@ -61,7 +61,7 @@ Enter your actual monthly payment in the field **Add direct debit amount here (Â
 
 There are two optional ways to populate the chart:
 
-1. Enter previous statement dates and signed GBP balances using the editor, one per line:
+1. Open previous Octopus bills or account statements. Note the date and closing account balance on each statement (not the amount charged, paid, or the direct debit). In the card editor, enter each statement date and signed GBP balance under **Statement balance history (optional)**, one per line:
    
    ```
    2026-01-15, -50.00
@@ -69,7 +69,7 @@ There are two optional ways to populate the chart:
    2026-03-15, 90.00
    ```
 
-   Positive amounts are credit; negative amounts are debit. The example values are fictional. Your private statement history is stored in your own dashboard configuration, not in this repository.
+   Positive amounts are credit; negative amounts are debit. The example values are fictional. Your private statement history is stored in your own dashboard configuration, not in this repository. To retain a permanent monthly statement history, append the closing balance and date when each new bill arrives. The current live balance always updates automatically and moves into the next month, but the card does not automatically save it as a new permanent monthly statement entry.
 
 2. Select the integration's optional account balance events entity (similar to `event.octopus_energy_a_example_account_balance_events`) if available. Its recent transaction list contains posted dates and reported `balance_after` values. The card uses the latest transaction balance for each date, and does not calculate or infer it from transaction amounts. This source currently provides a limited number of recent transactions rather than a complete statement archive. Enable the entity in the integration if necessary.
 
