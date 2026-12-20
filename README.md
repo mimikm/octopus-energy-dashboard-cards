@@ -39,7 +39,7 @@ The cards are read-only. They do not connect to Octopus directly, modify a direc
 4. Edit a dashboard and choose **Add card**.
 5. Add **Octopus Account** and/or **Octoplus Rewards**. Install the repository only once; both cards are provided by the same JavaScript resource.
 
-This is a custom repository, not currently listed in the default catalogue. The author has installed it in Home Assistant and confirmed that both cards display live account/rewards data. Full configuration and mobile testing are still pending.
+This is a custom repository, not currently listed in the default catalogue. The author has installed it in Home Assistant and confirmed that both cards display live account/rewards data. The account balance, direct debit, annual payment, manual statement history and live rewards have been checked. Mobile and optional transaction history testing remain pending.
 
 ## Manual installation
 
@@ -170,7 +170,7 @@ Search using any portion of an entity ID or friendly name, then select the actua
 
 ## Testing and status
 
-Version 1.0.0 release candidate. Local calculation, data-format, migration and rendering tests pass. The standalone preview uses simulated Home Assistant data. Initial live Home Assistant installation and desktop display checks have passed. Full entity configuration, balance history and mobile checks remain pending; no release has yet been published.
+Version 1.0.0 release candidate. Local calculation, data-format, migration and rendering tests pass. The standalone preview uses simulated Home Assistant data. Initial live Home Assistant installation and desktop display checks have passed. The author verified live account and rewards display, direct debit calculation, and manual statement history on desktop. Mobile and optional recent transaction history checks remain pending.
 
 Run the dependency-free tests:
 
