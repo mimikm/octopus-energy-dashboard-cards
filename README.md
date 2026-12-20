@@ -9,6 +9,18 @@ Download the [standalone preview](preview.html) and open it in your browser for 
 
 These are unofficial community cards. They are not developed by or affiliated with Octopus Energy or the Home Assistant Octopus Energy integration.
 
+## Card previews
+
+Illustrative images using fictional account balances, rewards and event dates; these are not live offers or personal account data.
+
+### Octopus Account
+
+<img src="docs/account-preview.png" alt="Octopus Account card showing credit balance, monthly direct debit and account balance history" width="560">
+
+### Octoplus Rewards
+
+<img src="docs/rewards-preview.png" alt="Octoplus Rewards card showing Happy Hour tokens, Octopoints, Saving Sessions, points earned and example events" width="440">
+
 ## Requirements
 
 - Home Assistant and a working [Octopus Energy integration](https://github.com/BottlecapDave/HomeAssistant-OctopusEnergy).
