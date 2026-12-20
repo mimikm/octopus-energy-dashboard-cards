@@ -77,7 +77,29 @@ The chart combines these sources, gives manually entered statement data priority
 
 ### Recorder and automatic history
 
-No Recorder configuration changes are required for the current version of either card. The account chart currently reads statement snapshots and the optional balance events entity described above, plus the latest balance. It does not query Home Assistant Recorder history. Adding the balance sensor to an existing Recorder include list is optional if you also want to retain its state changes in Home Assistant's own history; it will not automatically populate historical points in this card. Automatic Recorder history retrieval is not yet implemented.
+No Recorder configuration changes are required for the current version of either card. The account chart currently reads statement snapshots and the optional balance events entity described above, plus the latest balance. It does not yet query Home Assistant Recorder history.
+
+If you also want Home Assistant to retain account balance changes in its own History panel:
+
+1. Enable the Octopus account balance sensor as described above.
+2. In **Developer Tools → States**, find and copy your actual account balance sensor's entity ID.
+3. If you use the default Recorder configuration and the sensor is not excluded, no YAML change is needed. If you use an include-only Recorder configuration, add the sensor under the existing `include: entities:` list.
+
+   Example for a Recorder section in `configuration.yaml` (replace the example ID):
+
+   ```yaml
+   recorder:
+     include:
+       entities:
+         - sensor.octopus_energy_a_example_account_balance
+   ```
+
+   **Do not replace your existing Recorder configuration or create a second `recorder:` section.** Preserve all existing included entities, database settings and retention preferences. If Recorder is configured in a separate included YAML file, add only the entity entry to that file's existing list.
+
+4. Check the configuration in **Developer Tools → YAML**, then restart Home Assistant if you changed Recorder settings.
+5. Open **History** and select the balance sensor to confirm that its state changes are being retained.
+
+Recorder cannot recover past changes that it never recorded, and history is limited by your configured retention. Recording the balance is optional for this card and will not automatically backfill its current graph. For older balances, enter statement snapshots; for recent transactions, select the balance events entity if available. Automatic Recorder history retrieval is not yet implemented.
 
 ### Example YAML
 
